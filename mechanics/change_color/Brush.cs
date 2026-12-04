@@ -44,7 +44,6 @@ public partial class Brush : Area2D
             // Récupération de l'Autoload et émission du signal
             EventBus.Instance.EmitSignal(EventBus.SignalName.ColorChanged, myPlayer.PlayerIndex , Paint);
 
-			QueueFree();
         }
     }
 }

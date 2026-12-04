@@ -6,8 +6,9 @@ public partial class ColorComponent : Node
 {
     public enum ComponentRole
     {
-        Surface, // surface colorée : occupe le layer de sa couleur, ne détecte rien
-        Body     // corps mobile (joueur) : détecte le monde et certaines couleurs
+        Surface,  // surface colorée : occupe le layer de sa couleur, ne détecte rien
+        Body,     // corps mobile (joueur) : détecte le monde et certaines couleurs
+        Pushable  // objet poussable (caisse) : comme Body, mais détectable via le layer Pushable
     }
 
     public enum BlockRule
@@ -16,16 +17,16 @@ public partial class ColorComponent : Node
         BlockedByOwnColor     // bloqué par sa propre couleur, traverse les autres
     }
 
+    [Signal]
+    public delegate void ColorChangedEventHandler(PaintColor newColor);
+
     [Export] public ComponentRole Role { get; set; } = ComponentRole.Surface;
 
-    // Ne sert que pour le rôle Body
+    // Ne sert que pour les rôles Body et Pushable
     [Export] public BlockRule Rule { get; set; } = BlockRule.BlockedByOtherColors;
 
     // Teinte le parent avec DisplayColor (pratique pour les placeholders)
     [Export] public bool TintParent { get; set; } = true;
-
-    [Signal]
-    public delegate void ColorChangedEventHandler(PaintColor newColor);
 
     private PaintColor _color;
 
@@ -38,15 +39,17 @@ public partial class ColorComponent : Node
             _color = value;
             if (!IsNodeReady()) return; // pendant le chargement de la scène, _Ready() s'en charge
             Apply();
+            EmitSignal(SignalName.ColorChanged, _color);
         }
     }
 
-    // Tous les layers à partir de FirstColorLayer
-    private static uint AllColorLayersMask => uint.MaxValue << (PhysicsLayers.FirstLayerColor - 1);
+    // Tous les layers de couleur (le layer Pushable n'en fait pas partie)
+    private static uint AllColorLayersMask =>
+        (uint.MaxValue << (PhysicsLayers.FirstLayerColor - 1)) & ~PhysicsLayers.PushableMask;
 
     public override void _Ready() => Apply();
 
-    public void Apply()
+    private void Apply()
     {
         if (GetParent() is not CollisionObject2D body)
         {
@@ -71,11 +74,16 @@ public partial class ColorComponent : Node
                 body.CollisionLayer = PhysicsLayers.PlayerMask | _color.LayerMask;
                 body.CollisionMask = PhysicsLayers.WorldMask | ComputeBlockedMask();
                 break;
+
+            case ComponentRole.Pushable:
+                body.CollisionLayer = PhysicsLayers.PushableMask | _color.LayerMask;
+                body.CollisionMask = PhysicsLayers.WorldMask | ComputeBlockedMask();
+                break;
         }
 
         if (TintParent)
             body.Modulate = _color.DisplayColor;
-
+            
     }
 
     // La règle « quelle couleur bloque quelle couleur » vit uniquement ici

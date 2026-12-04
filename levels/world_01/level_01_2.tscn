@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d0hotaxtqw7ss" path="res://levels/base_level.tscn" id="1_4x4dy"]
 [ext_resource type="PackedScene" uid="uid://bqq68i2n5y6gq" path="res://mechanics/colored_surface/Base_block.tscn" id="2_ng7ms"]
-[ext_resource type="Resource" uid="uid://bimgqtwmsgw2x" path="res://levels/world_01/ressource/ressource_01_2.tres" id="2_y6crk"]
+[ext_resource type="Resource" uid="uid://bimgqtwmsgw2x" path="res://levels/world_01/ressource/levelRes_01_2.tres" id="2_y6crk"]
 [ext_resource type="PackedScene" uid="uid://cfhytrgfofrch" path="res://entities/player/Player.tscn" id="3_3g7pn"]
 [ext_resource type="Resource" uid="uid://b6kg2o1owp4bk" path="res://core/colors/yellow.tres" id="5_3g7pn"]
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="6_usb36"]

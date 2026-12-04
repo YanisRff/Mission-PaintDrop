@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0hotaxtqw7ss"]
 
 [ext_resource type="Script" uid="uid://dd5p5exdc7q2i" path="res://levels/BaseLevel.cs" id="1_base_level"]
+[ext_resource type="Texture2D" uid="uid://2i6k6puy60h2" path="res://assets/art/background/background_table.jpg" id="2_p5284"]
 [ext_resource type="Shader" uid="uid://g7jc703jafv5" path="res://assets/art/background/papier_dessin.gdshader" id="2_satuh"]
 [ext_resource type="PackedScene" path="res://mechanics/spawn_point/spawn_point.tscn" id="2_spawn"]
 [ext_resource type="PackedScene" path="res://mechanics/goal/goal.tscn" id="3_goal"]
@@ -37,6 +38,11 @@ script = ExtResource("1_base_level")
 GoalZone = NodePath("Goal")
 SpawnPoint1 = NodePath("SpawnPoint1")
 SpawnPoint2 = NodePath("SpawnPoint2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1231390009]
+scale = Vector2(1.5567567, 1.3144016)
+texture = ExtResource("2_p5284")
+centered = false
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1491060486]
 material = SubResource("ShaderMaterial_p5284")
