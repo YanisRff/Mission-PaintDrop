@@ -6,6 +6,8 @@ public partial class Brush : Area2D
 
 	[Export] public PaintColor Paint { get; set; }
 
+	[Export] public Boolean isReusable { get; set; } = true;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -44,6 +46,9 @@ public partial class Brush : Area2D
             // Récupération de l'Autoload et émission du signal
             EventBus.Instance.EmitSignal(EventBus.SignalName.ColorChanged, myPlayer.PlayerIndex , Paint);
 
+			if(!isReusable) {
+				QueueFree();
+			}
         }
     }
 }

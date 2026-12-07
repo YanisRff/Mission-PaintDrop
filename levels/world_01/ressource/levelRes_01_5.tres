@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c3t8rk4cvsvc2"]
 
 [ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="1_ilf62"]
+[ext_resource type="Resource" uid="uid://cx0yjx7sw6ukm" path="res://levels/world_01/ressource/levelRes_01_6.tres" id="1_s3cd7"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="2_qw7md"]
 
 [resource]
 script = ExtResource("1_ilf62")
 LevelName = "Box and button"
+NextLevel = ExtResource("1_s3cd7")
 StartPaints = [ExtResource("2_qw7md"), ExtResource("2_qw7md")]
 LevelScenePath = "res://levels/world_01/level_01_5.tscn"
 metadata/_custom_type_script = "uid://b0x4n1403yc0i"

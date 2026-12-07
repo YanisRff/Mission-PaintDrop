@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bpi7x3fwqi8u3"]
+
+[ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="1_73nmy"]
+[ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="1_qod1c"]
+[ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="2_y6a2f"]
+
+[resource]
+script = ExtResource("1_qod1c")
+StartPaints = [ExtResource("1_73nmy"), ExtResource("2_y6a2f")]
+LevelScenePath = "res://levels/world_01/level_01_7.tscn"
+metadata/_custom_type_script = "uid://b0x4n1403yc0i"

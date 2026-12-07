@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_ck1bo")
-LevelName = "Patin Droped"
+LevelName = "Pating Droped"
 NextLevel = ExtResource("1_enobs")
 ParTime = 30.0
 StartPaints = [ExtResource("1_pa7bx"), ExtResource("2_enobs")]

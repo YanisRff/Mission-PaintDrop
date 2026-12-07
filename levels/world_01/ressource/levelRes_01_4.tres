@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("4_trmb7")
-LevelName = "Buttons and dors"
+LevelName = "Buttons and doors"
 NextLevel = ExtResource("1_oxo2j")
 StartPaints = [ExtResource("2_h1jgr"), ExtResource("3_drqsl")]
 LevelScenePath = "res://levels/world_01/level_01_4.tscn"
