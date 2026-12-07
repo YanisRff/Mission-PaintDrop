@@ -8,18 +8,19 @@
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="6_usb36"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="7_li2c0"]
 [ext_resource type="PackedScene" uid="uid://b54p32fx33pil" path="res://mechanics/change_color/brush.tscn" id="8_dfnvp"]
+[ext_resource type="Texture2D" uid="uid://vr3snyjshli7" path="res://assets/art/props/pot1.png" id="9_vbgk3"]
 
 [node name="BaseLevel" unique_id=1786062506 instance=ExtResource("1_4x4dy")]
 LevelData = ExtResource("2_y6crk")
 PlayerScene = ExtResource("3_3g7pn")
 
-[node name="SpawnPoint1" parent="." index="2" unique_id=555833650]
+[node name="SpawnPoint1" parent="." index="3" unique_id=555833650]
 position = Vector2(420, 560)
 
-[node name="SpawnPoint2" parent="." index="3" unique_id=716219891]
+[node name="SpawnPoint2" parent="." index="4" unique_id=716219891]
 position = Vector2(540, 560)
 
-[node name="Goal" parent="." index="4" unique_id=1791214673]
+[node name="Goal" parent="." index="5" unique_id=1791214673]
 position = Vector2(768, 570)
 
 [node name="Layout" type="Node2D" parent="." index="6" unique_id=1845815806]
@@ -91,3 +92,8 @@ Paint = ExtResource("5_3g7pn")
 position = Vector2(470, 344)
 Paint = ExtResource("7_li2c0")
 Size = Vector2(100, 20)
+
+[node name="Pot1" type="Sprite2D" parent="." index="8" unique_id=744306900]
+position = Vector2(60.000004, 110.00001)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("9_vbgk3")

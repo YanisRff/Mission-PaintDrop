@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("1_qod1c")
+LevelName = "a ruler"
 StartPaints = [ExtResource("1_73nmy"), ExtResource("2_y6a2f")]
 LevelScenePath = "res://levels/world_01/level_01_7.tscn"
 PaintingBefore = ExtResource("2_6e707")
