@@ -8,6 +8,7 @@ public partial class BlockTrigger : BaseBlock
 	private const float CoverMargin = 0f;       // rayon final = moitié du grand côté + cette marge
 	private const float FadeStart = 0.8f;       // à partir de là, le fond se fond vers la nouvelle couleur
 	private const float AppearDuration = 0.25f; // apparition du nouveau point après un remplissage
+	private const float EjectMargin = 1f; // marge pour que la caisse ne touche plus le mur
 
 	private PaintDot _dot;
 
@@ -131,6 +132,10 @@ public partial class BlockTrigger : BaseBlock
 		// La collision change tout de suite, l'animation ne concerne que le visuel
 		Refresh();
 
+		// Les caisses prises dans le mur sont repoussées. Différé : on est peut-être
+		// en plein calcul physique (signal du bouton), où l'espace physique est verrouillé.
+		Callable.From(EjectOverlappingCrates).CallDeferred();
+
 		_tween?.Kill();
 		_appear = 1f; // si on interrompt l'apparition du point
 
@@ -195,5 +200,65 @@ public partial class BlockTrigger : BaseBlock
 
 		_dot.Radius = Mathf.Lerp(restRadius * _appear, fullRadius, p);
 		_dot.FillColor = OtherPaint.DisplayColor;
+	}
+
+	// Repousse les caisses prises dans le mur vers le côté où elles sont majoritairement
+	private void EjectOverlappingCrates()
+	{
+		if (!IsInsideTree()) return;
+
+		var collision = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+		if (collision?.Shape == null) return;
+
+		// Les caisses qui chevauchent actuellement la forme du mur
+		var query = new PhysicsShapeQueryParameters2D
+		{
+			ShapeRid = collision.Shape.GetRid(),
+			Transform = collision.GlobalTransform,
+			CollisionMask = PhysicsLayers.PushableMask,
+			CollideWithBodies = true,
+			CollideWithAreas = false
+		};
+		var hits = GetWorld2D().DirectSpaceState.IntersectShape(query, 32);
+
+		// Axes du mur : "along" suit le grand côté, "across" l'épaisseur
+		bool horizontal = Size.X > Size.Y;
+		var transform = GlobalTransform;
+		var alongAxis = (horizontal ? transform.X : transform.Y).Normalized();
+		var acrossAxis = (horizontal ? transform.Y : transform.X).Normalized();
+		float halfAlong = Mathf.Max(Size.X, Size.Y) / 2f;
+		float halfAcross = Mathf.Min(Size.X, Size.Y) / 2f;
+
+		foreach (var hit in hits)
+		{
+			if (hit["collider"].AsGodotObject() is not pushableCrate crate) continue;
+
+			// Une caisse qui traverse la nouvelle couleur n'a pas besoin d'être repoussée
+			if ((crate.CollisionMask & CollisionLayer) == 0) continue;
+
+			var offset = crate.GlobalPosition - GlobalPosition;
+			var crateHalf = crate.Size / 2f;
+			var crateX = crate.GlobalTransform.X.Normalized();
+			var crateY = crate.GlobalTransform.Y.Normalized();
+
+			var bestDirection = Vector2.Zero;
+			float bestDistance = float.MaxValue;
+
+			foreach (var (axis, half) in new[] { (alongAxis, halfAlong), (acrossAxis, halfAcross) })
+			{
+				// Étendue de la caisse le long de l'axe, et position de son centre sur cet axe
+				float extent = crateHalf.X * Mathf.Abs(axis.Dot(crateX)) + crateHalf.Y * Mathf.Abs(axis.Dot(crateY));
+				float center = offset.Dot(axis);
+
+				// Distance à parcourir pour sortir du côté + ou du côté -
+				float positive = half + extent - center;
+				float negative = half + extent + center;
+
+				if (positive < bestDistance) { bestDistance = positive; bestDirection = axis; }
+				if (negative < bestDistance) { bestDistance = negative; bestDirection = -axis; }
+			}
+
+			crate.Eject(bestDirection * (bestDistance + EjectMargin));
+		}
 	}
 }

@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djrqwcw08yoxg"]
 
-[ext_resource type="Script" path="res://mechanics/goal/Goal.cs" id="1_goal"]
+[ext_resource type="Script" uid="uid://c3ofmk3p5s01u" path="res://mechanics/goal/Goal.cs" id="1_goal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(64, 96)
 
-[node name="Goal" type="Area2D"]
+[node name="Goal" type="Area2D" unique_id=1732551636]
 script = ExtResource("1_goal")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1674820294]
 shape = SubResource("RectangleShape2D_goal")
 
-[node name="PlaceholderVisual" type="ColorRect" parent="."]
+[node name="PlaceholderVisual" type="ColorRect" parent="." unique_id=1915899947]
 offset_left = -32.0
 offset_top = -48.0
 offset_right = 32.0

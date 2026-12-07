@@ -156,7 +156,7 @@ public partial class ButtonTrigger : Area2D
 	}
 
 	// Le rôle Surface de ColorComponent met le mask à 0 : on le réécrit pour détecter les joueurs
-	private void ApplyDetectionMask() => CollisionMask = PhysicsLayers.WorldMask | uint.MaxValue << (PhysicsLayers.FirstLayerColor - 1) & ~ Paint.LayerMask;
+	private void ApplyDetectionMask() => CollisionMask = PhysicsLayers.WorldMask | uint.MaxValue << (PhysicsLayers.FirstLayerColor - 1) & ~ Paint.LayerMask ;
 
 	private void OnBodyEntered(Node2D body)
 	{

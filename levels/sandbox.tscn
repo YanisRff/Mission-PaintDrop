@@ -6,25 +6,22 @@
 [ext_resource type="PackedScene" uid="uid://c3lqlwek0sjed" path="res://mechanics/colored_surface/trigger/block_trigger.tscn" id="4_0glgv"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="5_gck8l"]
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="6_llpag"]
-[ext_resource type="PackedScene" uid="uid://cgc0kjsf166es" path="res://mechanics/colored_surface/trigger/ButtonTrigger.tscn" id="7_llpag"]
+[ext_resource type="PackedScene" uid="uid://c1pctpwj4qnsx" path="res://mechanics/colored_surface/trigger/ButtonTrigger.tscn" id="7_llpag"]
 
 [node name="Sandbox" unique_id=1638834778 instance=ExtResource("1_base")]
 LevelData = ExtResource("2_85hcc")
 PlayerScene = ExtResource("2_whpuv")
 
-[node name="ColorRect" parent="." index="0" unique_id=1491060486]
-metadata/_edit_lock_ = true
-
-[node name="SpawnPoint1" parent="." index="2" unique_id=555833650]
+[node name="SpawnPoint1" parent="." index="3" unique_id=555833650]
 position = Vector2(120, 528)
 
-[node name="SpawnPoint2" parent="." index="3" unique_id=716219891]
+[node name="SpawnPoint2" parent="." index="4" unique_id=716219891]
 position = Vector2(1032, 528)
 
-[node name="Goal" parent="." index="4" unique_id=1791214673]
-position = Vector2(576, 296)
-
 [node name="Platforms" type="Node2D" parent="." index="5" unique_id=253699882]
+
+[node name="Goal" parent="." index="6" unique_id=1791214673]
+position = Vector2(576, 296)
 
 [node name="BaseBlock" parent="." index="7" unique_id=2106147890 instance=ExtResource("4_0glgv")]
 position = Vector2(390, 520)

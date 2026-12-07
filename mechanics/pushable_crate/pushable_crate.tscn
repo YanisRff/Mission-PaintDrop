@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://clj06oh3kpmnj"]
+
+[ext_resource type="Script" uid="uid://0tgbi5xyjf1w" path="res://mechanics/pushable_crate/pushableCrate.cs" id="1_l5wj2"]
+[ext_resource type="Script" uid="uid://b0668yjneaxbu" path="res://core/components/ColorComponent.cs" id="2_abic7"]
+[ext_resource type="Resource" uid="uid://cfw1s7xn1c8x2" path="res://core/colors/Black.tres" id="3_smyog"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpdf6"]
+resource_local_to_scene = true
+size = Vector2(60, 60)
+
+[node name="PushableCrate" type="RigidBody2D" unique_id=2086746104]
+script = ExtResource("1_l5wj2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=145421612]
+shape = SubResource("RectangleShape2D_tpdf6")
+
+[node name="ColorComponent" type="Node" parent="." unique_id=433517159]
+script = ExtResource("2_abic7")
+Role = 2
+TintParent = false
+Color = ExtResource("3_smyog")
+metadata/_custom_type_script = "uid://b0668yjneaxbu"

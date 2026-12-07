@@ -22,12 +22,17 @@ LevelManager="*res://autoload/LevelManager.tscn"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [dotnet]
 
 project/assembly_name="MissionPaintDrop"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/block_resize_handle/plugin.cfg")
 
 [global_group]
 

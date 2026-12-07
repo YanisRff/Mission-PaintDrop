@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cx0yjx7sw6ukm"]
+
+[ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="1_7i6ay"]
+[ext_resource type="Resource" uid="uid://bpi7x3fwqi8u3" path="res://levels/world_01/ressource/levelRes_01_7.tres" id="1_i2b57"]
+[ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="1_toj8q"]
+[ext_resource type="Texture2D" uid="uid://b8c8f7rsunqb8" path="res://assets/art/Paint/deadcells/deadcells5.jpeg" id="3_kwj6a"]
+[ext_resource type="Texture2D" uid="uid://b7l1ww5oct4vw" path="res://assets/art/Paint/deadcells/deadcells6.jpeg" id="3_l3la8"]
+
+[resource]
+script = ExtResource("1_toj8q")
+LevelName = "More crate"
+NextLevel = ExtResource("1_i2b57")
+StartPaints = [ExtResource("1_7i6ay"), ExtResource("1_7i6ay")]
+LevelScenePath = "res://levels/world_01/level_01_6.tscn"
+PaintingBefore = ExtResource("3_kwj6a")
+PaintingAfter = ExtResource("3_l3la8")
+metadata/_custom_type_script = "uid://b0x4n1403yc0i"

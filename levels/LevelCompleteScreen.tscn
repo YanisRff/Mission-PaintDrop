@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c5gifs1iy4ewu"]
+
+[ext_resource type="Script" uid="uid://bvwes3b4cjuby" path="res://levels/LevelCompleteScreen.cs" id="1_ba3or"]
+[ext_resource type="Shader" uid="uid://dy5ghyl3ay0jh" path="res://levels/shader/painting_reveal.gdshader" id="2_bgn2n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tpdf6"]
+shader = ExtResource("2_bgn2n")
+shader_parameter/progress = 0.0
+shader_parameter/strokes = 5
+shader_parameter/stroke_duration = 0.4
+shader_parameter/band_wobble = 0.35
+shader_parameter/bristle_count = 90.0
+shader_parameter/bristle_amount = 0.06
+shader_parameter/edge_softness = 0.015
+shader_parameter/wet_edge = 0.15
+
+[node name="LevelCompleteScreen" type="CanvasLayer" unique_id=1730817433]
+script = ExtResource("1_ba3or")
+PaintDuration = 3.0
+HoldDuration = 2.0
+
+[node name="Painting" type="Sprite2D" parent="." unique_id=1168284289]
+material = SubResource("ShaderMaterial_tpdf6")
+scale = Vector2(0.25, 0.25)

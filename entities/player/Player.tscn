@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://8s12t3h0bjno" path="res://entities/player/Player.cs" id="1_mab2k"]
 [ext_resource type="Script" uid="uid://b0668yjneaxbu" path="res://core/components/ColorComponent.cs" id="3_eaotn"]
 [ext_resource type="Shader" uid="uid://cyhcygax3gy6t" path="res://assets/art/Players/paint_trail.gdshader" id="3_g3lhm"]
+[ext_resource type="Script" uid="uid://drhhvbo12ming" path="res://core/components/PusherComponent.cs" id="5_g3lhm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ogdy"]
 shader = ExtResource("1_l3c03")
@@ -48,3 +49,7 @@ shape = SubResource("CircleShape2D_tpdf6")
 script = ExtResource("3_eaotn")
 Role = 1
 metadata/_custom_type_script = "uid://b0668yjneaxbu"
+
+[node name="PusherComponent" type="Node" parent="." unique_id=1926330112]
+script = ExtResource("5_g3lhm")
+metadata/_custom_type_script = "uid://drhhvbo12ming"
