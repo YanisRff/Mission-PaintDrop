@@ -82,8 +82,7 @@ public partial class VictoryWindow : Control
 		if (ratio <= 0.8f) return "PERFECT!";
 		if (ratio <= 1.0f) return "GREAT!";
 		if (ratio <= 1.2f) return "GOOD";
-		if (ratio <= 1.5f) return "OK";
-		return "KEEP TRYING";
+		return "OK";
 	}
 
 	/// <summary>

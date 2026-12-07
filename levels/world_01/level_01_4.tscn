@@ -16,13 +16,13 @@
 LevelData = ExtResource("2_x56p4")
 PlayerScene = ExtResource("3_x56p4")
 
-[node name="SpawnPoint1" parent="." index="2" unique_id=555833650]
+[node name="SpawnPoint1" parent="." index="3" unique_id=555833650]
 position = Vector2(88, 576)
 
-[node name="SpawnPoint2" parent="." index="3" unique_id=716219891]
+[node name="SpawnPoint2" parent="." index="4" unique_id=716219891]
 position = Vector2(80, 280)
 
-[node name="Goal" parent="." index="4" unique_id=1791214673]
+[node name="Goal" parent="." index="5" unique_id=1791214673]
 position = Vector2(112, 424)
 
 [node name="house" type="Node2D" parent="." index="6" unique_id=564756130]

@@ -2,10 +2,14 @@
 
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="1_73nmy"]
 [ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="1_qod1c"]
+[ext_resource type="Texture2D" uid="uid://b7l1ww5oct4vw" path="res://assets/art/Paint/deadcells/deadcells6.jpeg" id="2_6e707"]
+[ext_resource type="Texture2D" uid="uid://bc0h2i0towd1e" path="res://assets/art/Paint/deadcells/deadcells7.jpeg" id="2_e0dk6"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="2_y6a2f"]
 
 [resource]
 script = ExtResource("1_qod1c")
 StartPaints = [ExtResource("1_73nmy"), ExtResource("2_y6a2f")]
 LevelScenePath = "res://levels/world_01/level_01_7.tscn"
+PaintingBefore = ExtResource("2_6e707")
+PaintingAfter = ExtResource("2_e0dk6")
 metadata/_custom_type_script = "uid://b0x4n1403yc0i"

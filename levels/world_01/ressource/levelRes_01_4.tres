@@ -2,7 +2,9 @@
 
 [ext_resource type="Resource" uid="uid://c3t8rk4cvsvc2" path="res://levels/world_01/ressource/levelRes_01_5.tres" id="1_oxo2j"]
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="2_h1jgr"]
+[ext_resource type="Texture2D" uid="uid://51dvoe2y2hdr" path="res://assets/art/Paint/deadcells/deadcells3.jpeg" id="3_6qnao"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="3_drqsl"]
+[ext_resource type="Texture2D" uid="uid://cq8nop0fh2ppm" path="res://assets/art/Paint/deadcells/deadcells4.jpeg" id="3_trmb7"]
 [ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="4_trmb7"]
 
 [resource]
@@ -11,4 +13,6 @@ LevelName = "Buttons and doors"
 NextLevel = ExtResource("1_oxo2j")
 StartPaints = [ExtResource("2_h1jgr"), ExtResource("3_drqsl")]
 LevelScenePath = "res://levels/world_01/level_01_4.tscn"
+PaintingBefore = ExtResource("3_6qnao")
+PaintingAfter = ExtResource("3_trmb7")
 metadata/_custom_type_script = "uid://b0x4n1403yc0i"

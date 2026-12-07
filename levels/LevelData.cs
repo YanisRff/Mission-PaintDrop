@@ -26,6 +26,14 @@ public partial class LevelData : Resource
 	[Export]
 	public string LevelScenePath { get; set; } = string.Empty;
 
+	[ExportGroup("Tableau de fin")]
+	// Même taille pour les deux images : "avant" = esquisse / toile vide, "après" = tableau terminé
+	[Export]
+	public Texture2D PaintingBefore { get; set; }
+
+	[Export]
+	public Texture2D PaintingAfter { get; set; }
+
 	/// <summary>
 	/// Charge et retourne la PackedScene associée à ce niveau.
 	/// </summary>

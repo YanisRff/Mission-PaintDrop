@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Mission-PaintDrop"
-run/main_scene="uid://d4jspc1et7w75"
+run/main_scene="uid://cqufsl8xmyw8a"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -22,6 +22,7 @@ LevelManager="*res://autoload/LevelManager.tscn"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

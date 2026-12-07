@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://devpl5mb13j28"
-path="res://.godot/imported/deadcells_color.jpeg-393bd5545f93330c04a7cd0f670a918a.ctex"
+uid="uid://dlrrldd1vu8k3"
+path="res://.godot/imported/deadcells2.jpeg-e081076c8d9acdc2ee9e30ace23f6dcb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/Paint/deadcells_color.jpeg"
-dest_files=["res://.godot/imported/deadcells_color.jpeg-393bd5545f93330c04a7cd0f670a918a.ctex"]
+source_file="res://assets/art/Paint/deadcells/deadcells2.jpeg"
+dest_files=["res://.godot/imported/deadcells2.jpeg-e081076c8d9acdc2ee9e30ace23f6dcb.ctex"]
 
 [params]
 

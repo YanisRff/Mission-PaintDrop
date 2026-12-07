@@ -4,6 +4,8 @@
 [ext_resource type="Resource" uid="uid://iotvl8dl8n4m" path="res://levels/world_01/ressource/levelRes_01_4.tres" id="1_enobs"]
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="1_pa7bx"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="2_enobs"]
+[ext_resource type="Texture2D" uid="uid://51dvoe2y2hdr" path="res://assets/art/Paint/deadcells/deadcells3.jpeg" id="3_uk6oj"]
+[ext_resource type="Texture2D" uid="uid://dlrrldd1vu8k3" path="res://assets/art/Paint/deadcells/deadcells2.jpeg" id="3_xvfl4"]
 
 [resource]
 script = ExtResource("1_ck1bo")
@@ -12,4 +14,6 @@ NextLevel = ExtResource("1_enobs")
 ParTime = 30.0
 StartPaints = [ExtResource("1_pa7bx"), ExtResource("2_enobs")]
 LevelScenePath = "res://levels/world_01/level_01_3.tscn"
+PaintingBefore = ExtResource("3_xvfl4")
+PaintingAfter = ExtResource("3_uk6oj")
 metadata/_custom_type_script = "uid://b0x4n1403yc0i"
