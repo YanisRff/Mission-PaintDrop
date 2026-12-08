@@ -28,6 +28,8 @@ public partial class VictoryWindow : Control
 		_parTimeLabel = GetNodeOrNull<Label>("ParTimeLabel");
 		_completionTimeLabel = GetNodeOrNull<Label>("CompletionTimeLabel");
 		_resultLabel = GetNodeOrNull<Label>("ResultLabel");
+
+		AudioManager.Instance?.PlayVictory();
 		
 		// Met à jour l'interface avec les données
 		UpdateUI();

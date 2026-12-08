@@ -141,6 +141,13 @@ public partial class LevelManager : Node
 
 		GD.Print($"[LevelManager] Level set: {levelData.LevelName}");
 		
+		// var root = GetTree().Root;
+		// var children = root.GetChildren();
+		// for (int i = children.Count - 1; i >= 0; i--) // 👈 Parcours à l'envers pour éviter les problèmes de modification
+		// {
+		// 	((Node)children[i]).QueueFree();
+		// }
+
 		// Décharge l'ancien niveau
 		UnloadCurrentLevel();
 		
@@ -325,7 +332,7 @@ public partial class LevelManager : Node
 		HideVictoryWindow();
 		// Recharge la scène actuelle
 		GD.Print("[LevelManager] Calling ReloadCurrentScene()");
-		GetTree().ReloadCurrentScene();
+		LoadLevel(CurrentLevel);
 		GD.Print("[LevelManager] ReloadCurrentScene() returned");
 	}
 

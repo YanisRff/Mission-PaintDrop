@@ -1,11 +1,40 @@
 [gd_scene format=3 uid="uid://cqufsl8xmyw8a"]
 
 [ext_resource type="Script" path="res://ui/main_menu/MainMenu.cs" id="1_script"]
+[ext_resource type="Script" uid="uid://dtpyvr6hgsilm" path="res://autoload/AudioManager.cs" id="2_3vjg6"]
+[ext_resource type="AudioStream" uid="uid://b8brry07q1a3u" path="res://assets/audio/sfx/jump.wav" id="3_wuivf"]
+[ext_resource type="AudioStream" uid="uid://bmlp02dthud3t" path="res://assets/audio/sfx/change_color.wav" id="4_o6kyq"]
+[ext_resource type="AudioStream" uid="uid://kexh5gioar4l" path="res://assets/audio/sfx/click.wav" id="5_olnjm"]
+[ext_resource type="AudioStream" uid="uid://dw0vvg3b18gjo" path="res://assets/audio/sfx/victory.wav" id="6_bcai1"]
+[ext_resource type="AudioStream" uid="uid://cgnh5vlgq3aw4" path="res://assets/audio/sfx/death.wav" id="7_uqh3w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur4dv"]
+bg_color = Color(0, 0, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aijhs"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vp1tx"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 
 [node name="MainMenu" type="Control" unique_id=94056739]
 layout_mode = 3
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_right = 1.0020001
+anchor_bottom = 0.9850001
+offset_right = -0.30407715
+offset_bottom = -0.2800293
 script = ExtResource("1_script")
 
 [node name="Background" type="Panel" parent="." unique_id=366405843]
@@ -15,28 +44,102 @@ offset_right = 1152.0
 offset_bottom = 640.0
 
 [node name="TitleLabel" type="Label" parent="." unique_id=1760813194]
-layout_mode = 0
-offset_left = 415.0
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -143.5
 offset_top = 200.0
-offset_right = 702.0
-offset_bottom = 267.0
+offset_right = 143.5
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
 theme_override_font_sizes/font_size = 48
 text = "PAINT DROP"
 horizontal_alignment = 1
 
+[node name="MissionLabel" type="Label" parent="." unique_id=1021180260]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.44749215
+anchor_right = 1.0
+anchor_bottom = 0.5525078
+offset_top = -135.5
+offset_bottom = -135.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 48
+text = "MISSION"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="StartButton" type="Button" parent="." unique_id=1195654967]
-layout_mode = 0
-offset_left = 460.0
-offset_top = 350.0
-offset_right = 660.0
-offset_bottom = 410.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 31.0
+offset_right = 100.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Start Game"
 
 [node name="QuitButton" type="Button" parent="." unique_id=1331381995]
-layout_mode = 0
-offset_left = 460.0
-offset_top = 450.0
-offset_right = 660.0
-offset_bottom = 510.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 131.0
+offset_right = 100.0
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Quit"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1096942441]
+
+[node name="Panel4" type="Panel" parent="Node2D" unique_id=530015041]
+offset_left = 1100.0
+offset_top = 25.0
+offset_right = 1130.0
+offset_bottom = 340.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ur4dv")
+
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=955193301]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 85.0
+offset_bottom = 80.0
+color = Color(1, 1, 0, 1)
+
+[node name="Panel" type="Panel" parent="Node2D" unique_id=1074613022]
+offset_left = 1030.0
+offset_top = 500.0
+offset_right = 1130.0
+offset_bottom = 600.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aijhs")
+
+[node name="Panel3" type="Panel" parent="Node2D" unique_id=1237661149]
+offset_left = 20.0
+offset_top = 590.0
+offset_right = 335.0
+offset_bottom = 620.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vp1tx")
+
+[node name="AudioManager" type="Node2D" parent="." unique_id=1872989810]
+script = ExtResource("2_3vjg6")
+JumpSound = ExtResource("3_wuivf")
+ClickSound = ExtResource("5_olnjm")
+VictorySound = ExtResource("6_bcai1")
+ChangeColorSound = ExtResource("4_o6kyq")
+DeathSound = ExtResource("7_uqh3w")

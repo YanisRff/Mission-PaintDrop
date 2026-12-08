@@ -76,6 +76,7 @@ public partial class Spike : Node2D
 
         GD.Print("[Spike] Joueur touché : restart du niveau");
         if (LevelManager.Instance != null)
+            AudioManager.Instance?.PlayDeath();
             LevelManager.Instance.RestartCurrentLevel();
     }
 }
