@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 
 EventBus="*res://autoload/EventBus.cs"
 LevelManager="*res://autoload/LevelManager.tscn"
+AudioManager="*uid://dtpyvr6hgsilm"
+MusiqueAmbiance="*uid://hqp7wio6o1d4"
 
 [display]
 
