@@ -35,7 +35,7 @@ public partial class Player : CharacterBody2D
     [Export] public float MaxFallSpeed { get; set; } = 700f;
 
     [ExportGroup("Saut")]
-    // Temps (secondes) pendant lequel on peut encore sauter après avoir quitté le sol
+    [Export] public AudioStreamPlayer jumpSound;    // Temps (secondes) pendant lequel on peut encore sauter après avoir quitté le sol
     [Export(PropertyHint.Range, "0,0.3,0.01")] public float CoyoteTime { get; set; } = 0.1f;
 
     [ExportGroup("Pentes")]
@@ -171,6 +171,7 @@ public partial class Player : CharacterBody2D
         {
             velocity.Y = JumpVelocity;
             _coyoteTimer = 0f; // empêche un second saut
+            AudioManager.Instance?.PlayJump();
         }
 
         // Déplacement horizontal avec accélération et friction
@@ -212,6 +213,8 @@ public partial class Player : CharacterBody2D
 
         // La goutte (et les layers) via le ColorComponent
         GetNode<ColorComponent>("ColorComponent").Color = newColor;
+        AudioManager.Instance?.PlayChangeColor();
+
 
         // La nouvelle peinture de la traînée : ce qui est déjà posé garde son ancienne couleur
         if (IsInstanceValid(_trail))
