@@ -10,18 +10,19 @@
 [ext_resource type="PackedScene" uid="uid://c1pctpwj4qnsx" path="res://mechanics/colored_surface/trigger/ButtonTrigger.tscn" id="8_hml5s"]
 [ext_resource type="PackedScene" uid="uid://test" path="res://mechanics/spikes/SpikesRow.tscn" id="9_7l4ov"]
 [ext_resource type="Resource" uid="uid://cfw1s7xn1c8x2" path="res://core/colors/Black.tres" id="10_ik178"]
+[ext_resource type="Texture2D" uid="uid://di8xa7el0ojr8" path="res://assets/art/props/pot3.png" id="11_ik178"]
 
 [node name="BaseLevel" unique_id=1786062506 instance=ExtResource("1_mxyu4")]
 LevelData = ExtResource("2_t55gk")
 PlayerScene = ExtResource("3_a3xgt")
 
-[node name="SpawnPoint1" parent="." index="2" unique_id=555833650]
+[node name="SpawnPoint1" parent="." index="3" unique_id=555833650]
 position = Vector2(56, 400)
 
-[node name="SpawnPoint2" parent="." index="3" unique_id=716219891]
+[node name="SpawnPoint2" parent="." index="4" unique_id=716219891]
 position = Vector2(104, 400)
 
-[node name="Goal" parent="." index="4" unique_id=1791214673]
+[node name="Goal" parent="." index="5" unique_id=1791214673]
 position = Vector2(744, 224)
 
 [node name="platforme" type="Node2D" parent="." index="6" unique_id=1964248308]
@@ -82,3 +83,9 @@ Paint = ExtResource("10_ik178")
 position = Vector2(1024, 376.00006)
 rotation = -0.7853982
 Size = Vector2(300, 20)
+
+[node name="Pot3" type="Sprite2D" parent="." index="9" unique_id=1890788928]
+position = Vector2(1130, 480)
+rotation = 4.9375362
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("11_ik178")

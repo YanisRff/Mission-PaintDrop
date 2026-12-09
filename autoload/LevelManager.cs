@@ -189,6 +189,7 @@ public partial class LevelManager : Node
 	{
 		GD.Print("[LevelManager] LoadNextLevel() called!");
 		HideVictoryWindow();
+		
 		if (CurrentLevel?.NextLevel != null)
 		{
 			GD.Print($"[LevelManager] Next level: {CurrentLevel.NextLevel.LevelName}");
@@ -207,6 +208,7 @@ public partial class LevelManager : Node
 	/// </summary>
 	private void OnLevelCompleted(Resource levelDataResource, float completionTime)
 	{
+
 		if (levelDataResource is not LevelData completedLevel)
 		{
 			GD.PrintErr("[LevelManager] LevelCompleted received non-LevelData resource");
