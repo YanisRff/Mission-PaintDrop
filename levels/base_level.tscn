@@ -42,10 +42,10 @@ SpawnPoint2 = NodePath("SpawnPoint2")
 CompletionScreenScene = ExtResource("2_46036")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1231390009]
-scale = Vector2(1.5567567, 1.3144016)
+position = Vector2(-100, -49.999992)
+scale = Vector2(1.842, 1.547)
 texture = ExtResource("2_p5284")
 centered = false
-metadata/_edit_lock_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1491060486]
 material = SubResource("ShaderMaterial_p5284")

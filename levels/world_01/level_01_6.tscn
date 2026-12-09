@@ -73,7 +73,6 @@ Size = Vector2(20, 100)
 
 [node name="BaseBlock9" parent="layout" index="8" unique_id=458328232 instance=ExtResource("2_7iuuu")]
 position = Vector2(570, 550)
-rotation = -0.87266463
 Paint = ExtResource("3_u5dtv")
 Size = Vector2(20, 130)
 

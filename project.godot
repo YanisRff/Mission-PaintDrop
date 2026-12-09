@@ -13,6 +13,7 @@ config_version=5
 config/name="Mission-PaintDrop"
 run/main_scene="uid://cqufsl8xmyw8a"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+boot_splash/stretch_mode=0
 config/icon="res://icon.svg"
 
 [autoload]
@@ -22,6 +23,7 @@ LevelManager="*res://autoload/LevelManager.tscn"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
