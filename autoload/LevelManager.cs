@@ -305,14 +305,17 @@ public partial class LevelManager : Node
 	/// Recommence le niveau actuel.
 	/// </summary>
 	public void RestartCurrentLevel()
-	{
-		GD.Print("[LevelManager] RestartCurrentLevel() called!");
-		HideVictoryWindow();
-		// Recharge la scène actuelle
-		GD.Print("[LevelManager] Calling ReloadCurrentScene()");
-		LoadLevel(CurrentLevel);
-		GD.Print("[LevelManager] ReloadCurrentScene() returned");
-	}
+{
+    GD.Print("[LevelManager] RestartCurrentLevel() called!");
+    HideVictoryWindow();
+    CallDeferred(MethodName.RestartCurrentLevelDeferred);
+}
+
+private void RestartCurrentLevelDeferred()
+{
+    GD.Print("[LevelManager] Restarting level (deferred)");
+    LoadLevel(CurrentLevel);
+}
 
 	/// <summary>
 	/// Retourne au menu principal.

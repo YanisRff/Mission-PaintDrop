@@ -29,12 +29,17 @@ public partial class Spike : Node2D
         Apply();
     }
 
+   private bool _cleanedUp = false;
+
     /// <summary>
     /// Débranche tous les callbacks avant destruction : évite les erreurs
     /// "managed_callable->delegate_handle.value == nullptr" en éditeur.
     /// </summary>
     public void Cleanup()
     {
+        if (_cleanedUp) return;
+        _cleanedUp = true;
+
         if (_paint != null)
         {
             _paint.Changed -= Apply;
@@ -70,13 +75,12 @@ public partial class Spike : Node2D
     private void OnBodyEntered(Node2D body)
     {
         if (body is not Player player) return;
-
-        // Comme pour les murs : le joueur traverse la pointe de sa propre couleur
         if (_paint != null && player.Paint == _paint) return;
 
         GD.Print("[Spike] Joueur touché : restart du niveau");
-        if (LevelManager.Instance != null)
-            AudioManager.Instance?.PlayDeath();
-            LevelManager.Instance.RestartCurrentLevel();
+        AudioManager.Instance?.PlayDeath();
+
+    if (LevelManager.Instance != null)
+        LevelManager.Instance.CallDeferred(LevelManager.MethodName.RestartCurrentLevel);
     }
 }
