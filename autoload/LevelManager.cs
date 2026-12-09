@@ -70,7 +70,6 @@ public partial class LevelManager : Node
 		// Écoute l'événement de niveau terminé depuis l'EventBus
 		EventBus.Instance.LevelCompleted += OnLevelCompleted;
 		
-		// Charge automatiquement la scène VictoryWindow si non configurée
 		if (VictoryWindowScene == null)
 		{
 			string[] possiblePaths = {
@@ -97,12 +96,10 @@ public partial class LevelManager : Node
 		{
 			GD.Print("[LevelManager] VictoryWindowScene is already configured");
 		}
-		// Initialiser le temps de début
 		_levelStartTime = 0;
 
-		// Récupère le nœud racine pour les inputs
 		var root = GetTree().Root;
-		root.SetProcessInput(true);  // S'assurer que la racine traite les inputs
+		root.SetProcessInput(true);
 	}
 
 	/// <summary>
@@ -258,17 +255,8 @@ public partial class LevelManager : Node
 
 		GD.Print($"[LevelManager] Level set: {levelData.LevelName}");
 		
-		// var root = GetTree().Root;
-		// var children = root.GetChildren();
-		// for (int i = children.Count - 1; i >= 0; i--) // 👈 Parcours à l'envers pour éviter les problèmes de modification
-		// {
-		// 	((Node)children[i]).QueueFree();
-		// }
-
-		// Décharge l'ancien niveau
 		UnloadCurrentLevel();
 		
-		// Charge la scène associée au LevelData
 		PackedScene levelScene = levelData.GetLevelScene();
 		if (levelScene != null)
 		{
@@ -296,7 +284,6 @@ public partial class LevelManager : Node
 	{
 		if (CurrentLevelInstance != null)
 		{
-			// Sauvegarde la référence avant de la libérer
 			Node nodeToFree = CurrentLevelInstance;
 			CurrentLevelInstance = null;
 			nodeToFree.QueueFree();
@@ -306,8 +293,6 @@ public partial class LevelManager : Node
 	/// <summary>
 	/// Charge le niveau suivant dans la chaîne.
 	/// Appelé quand le joueur clique sur "Next Level" dans la fenêtre de victoire.
-	/// Note: Pour activer le chargement dynamique, configurez LevelData avec NextLevel
-	/// et implémentez le chargement de scène dans cette méthode.
 	/// </summary>
 	public void LoadNextLevel()
 	{
@@ -348,7 +333,6 @@ public partial class LevelManager : Node
 	/// </summary>
 	private void ShowVictoryWindow(LevelData completedLevel, float completionTime)
 	{
-		// Détruit toute fenêtre de victoire existante
 		if (_victoryWindow != null)
 		{
 			_victoryWindow.QueueFree();
@@ -358,18 +342,15 @@ public partial class LevelManager : Node
 		if (VictoryWindowScene == null)
 		{
 			GD.PrintErr("[LevelManager] VictoryWindowScene is not set! Check that res://ui/victory/VictoryWindow.tscn exists and is properly configured.");
-			// Fallback: load next level immediately (won't work without the scene)
 			LoadNextLevel();
 			return;
 		}
 
 		_victoryWindow = (Control)VictoryWindowScene.Instantiate();
 		
-		// Configure la fenêtre avec les données du niveau
 		_victoryWindow.Set("LevelName", completedLevel.LevelName);
 		_victoryWindow.Set("ParTime", completedLevel.ParTime);
 		
-		// Met à jour le temps de complétion
 		if (_victoryWindow is VictoryWindow victoryWindow)
 		{
 			victoryWindow.SetCompletionTime(completionTime);
@@ -379,7 +360,6 @@ public partial class LevelManager : Node
 			_victoryWindow.Set("CompletionTime", completionTime);
 		}
 		
-		// Connecte le signal du bouton Next Level
 		Button nextLevelButton = _victoryWindow.GetNodeOrNull<Button>("NextLevelButton");
 		GD.Print($"[LevelManager] NextLevelButton found: {nextLevelButton != null}");
 		if (nextLevelButton != null)
@@ -388,7 +368,6 @@ public partial class LevelManager : Node
 			nextLevelButton.Pressed += OnNextLevelButtonPressed;
 		}
 
-		// Connecte le bouton Restart Level
 		Button restartButton = _victoryWindow.GetNodeOrNull<Button>("RestartButton");
 		GD.Print($"[LevelManager] RestartButton found: {restartButton != null}");
 		if (restartButton != null)
@@ -407,7 +386,6 @@ public partial class LevelManager : Node
 			};
 		}
 
-		// Ajoute à l'arbre de scène (sera affiché au-dessus de tout)
 		GetTree().Root.AddChild(_victoryWindow);
 		_victoryWindow.Visible = true;
 	}
@@ -506,7 +484,7 @@ public partial class LevelManager : Node
 		}
 
 		_isPaused = true;
-		_pausedTimeElapsed = GetElapsedTime(); // ⭐ Sauvegarde le temps actuel
+		_pausedTimeElapsed = GetElapsedTime();
 
 		GD.Print("[LevelManager] Pausing game");
 
@@ -523,7 +501,7 @@ public partial class LevelManager : Node
 
 			if (_pauseMenu is PauseMenu pauseMenu)
 			{
-				pauseMenu.ElapsedTime = _pausedTimeElapsed; // ⭐ Affiche le temps figé
+				pauseMenu.ElapsedTime = _pausedTimeElapsed;
 				pauseMenu.UpdateTimeDisplay();
 			}
 
