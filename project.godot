@@ -31,6 +31,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="MissionPaintDrop"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/block_resize_handle/plugin.cfg")
+
 [global_group]
 
 Player=""

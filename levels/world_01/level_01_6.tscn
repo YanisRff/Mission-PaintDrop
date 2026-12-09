@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cilkn3gg0cfih"]
+
+[ext_resource type="PackedScene" uid="uid://d0hotaxtqw7ss" path="res://levels/base_level.tscn" id="1_lxchj"]
+[ext_resource type="Resource" uid="uid://cx0yjx7sw6ukm" path="res://levels/world_01/ressource/levelRes_01_6.tres" id="2_6lm72"]
+[ext_resource type="PackedScene" uid="uid://bqq68i2n5y6gq" path="res://mechanics/colored_surface/Base_block.tscn" id="2_7iuuu"]
+[ext_resource type="PackedScene" uid="uid://73q1ihrbucev" path="res://entities/player/player_small.tscn" id="3_6lm72"]
+[ext_resource type="Resource" uid="uid://b6kg2o1owp4bk" path="res://core/colors/yellow.tres" id="3_u5dtv"]
+[ext_resource type="PackedScene" uid="uid://b54p32fx33pil" path="res://mechanics/change_color/brush.tscn" id="4_66oj7"]
+[ext_resource type="PackedScene" uid="uid://c3lqlwek0sjed" path="res://mechanics/colored_surface/trigger/block_trigger.tscn" id="5_6lm72"]
+[ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="6_sjtpe"]
+[ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="7_mg17k"]
+[ext_resource type="PackedScene" uid="uid://c1pctpwj4qnsx" path="res://mechanics/colored_surface/trigger/ButtonTrigger.tscn" id="10_kckfu"]
+[ext_resource type="PackedScene" uid="uid://clj06oh3kpmnj" path="res://mechanics/pushable_crate/pushable_crate.tscn" id="11_d163f"]
+[ext_resource type="Texture2D" uid="uid://bqtph8wmc4gg1" path="res://assets/art/props/brushes.png" id="12_kckfu"]
+
+[node name="BaseLevel" unique_id=1786062506 instance=ExtResource("1_lxchj")]
+LevelData = ExtResource("2_6lm72")
+PlayerScene = ExtResource("3_6lm72")
+
+[node name="SpawnPoint1" parent="." index="3" unique_id=555833650]
+position = Vector2(675, 571)
+
+[node name="SpawnPoint2" parent="." index="4" unique_id=716219891]
+position = Vector2(747, 571)
+
+[node name="Goal" parent="." index="5" unique_id=1791214673]
+position = Vector2(443, 444)
+
+[node name="layout" type="Node2D" parent="." index="7" unique_id=124071263]
+
+[node name="BaseBlock2" parent="layout" index="0" unique_id=1475431345 instance=ExtResource("2_7iuuu")]
+position = Vector2(603.00934, 265.13516)
+rotation = 0.13435988
+Size = Vector2(10, 390)
+
+[node name="BaseBlock3" parent="layout" index="1" unique_id=918190490 instance=ExtResource("2_7iuuu")]
+position = Vector2(660, 478)
+Size = Vector2(170, 20)
+
+[node name="BaseBlock4" parent="layout" index="2" unique_id=1258142231 instance=ExtResource("5_6lm72")]
+position = Vector2(803.00006, 542.00006)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+Channel = &"btBlue1"
+TransitionDuration = 0.6
+TriggeredPaint = ExtResource("6_sjtpe")
+Paint = ExtResource("3_u5dtv")
+Size = Vector2(200, 20)
+
+[node name="BaseBlock5" parent="layout" index="3" unique_id=32084826 instance=ExtResource("2_7iuuu")]
+position = Vector2(660, 478)
+Size = Vector2(170, 20)
+
+[node name="BaseBlock6" parent="layout" index="4" unique_id=2070045059 instance=ExtResource("2_7iuuu")]
+position = Vector2(999, 479)
+Size = Vector2(260, 20)
+
+[node name="BaseBlock" parent="layout" index="5" unique_id=1091723387 instance=ExtResource("5_6lm72")]
+position = Vector2(141, 481)
+Channel = &"btBlue2"
+TransitionDuration = 0.6
+TriggeredPaint = ExtResource("3_u5dtv")
+Paint = ExtResource("7_mg17k")
+Size = Vector2(20, 270)
+
+[node name="BaseBlock8" parent="layout" index="6" unique_id=47990274 instance=ExtResource("2_7iuuu")]
+position = Vector2(430, 504)
+Size = Vector2(160, 20)
+
+[node name="BaseBlock7" parent="layout" index="7" unique_id=2106147890 instance=ExtResource("2_7iuuu")]
+position = Vector2(360, 460)
+Size = Vector2(20, 100)
+
+[node name="BaseBlock9" parent="layout" index="8" unique_id=458328232 instance=ExtResource("2_7iuuu")]
+position = Vector2(570, 550)
+rotation = -0.87266463
+Paint = ExtResource("3_u5dtv")
+Size = Vector2(20, 130)
+
+[node name="BaseBlock10" parent="layout" index="9" unique_id=1246303163 instance=ExtResource("2_7iuuu")]
+position = Vector2(315, 418)
+Size = Vector2(100, 20)
+
+[node name="BaseBlock11" parent="layout" index="10" unique_id=1389650460 instance=ExtResource("2_7iuuu")]
+position = Vector2(1016, 608)
+Size = Vector2(10, 20)
+
+[node name="BaseBlock12" parent="layout" index="11" unique_id=695115315 instance=ExtResource("2_7iuuu")]
+position = Vector2(452, 610)
+
+[node name="BaseBlock13" parent="layout" index="12" unique_id=955292240 instance=ExtResource("2_7iuuu")]
+position = Vector2(1101, 466)
+Size = Vector2(10, 20)
+
+[node name="interactible" type="Node2D" parent="." index="8" unique_id=1131694804]
+
+[node name="collectible_brush" parent="interactible" index="0" unique_id=1920051231 instance=ExtResource("4_66oj7")]
+position = Vector2(1064, 568)
+Paint = ExtResource("3_u5dtv")
+
+[node name="collectible_brush3" parent="interactible" index="1" unique_id=751225316 instance=ExtResource("4_66oj7")]
+position = Vector2(664, 429)
+Paint = ExtResource("6_sjtpe")
+
+[node name="Area2D" parent="interactible" index="2" unique_id=319287770 instance=ExtResource("10_kckfu")]
+position = Vector2(632, 618)
+Channel = &"btBlue1"
+Paint = ExtResource("7_mg17k")
+
+[node name="PushableCrate" parent="interactible" index="3" unique_id=2086746104 instance=ExtResource("11_d163f")]
+position = Vector2(1064, 440)
+Paint = ExtResource("3_u5dtv")
+
+[node name="collectible_brush2" parent="interactible" index="4" unique_id=766339901 instance=ExtResource("4_66oj7")]
+position = Vector2(77, 561)
+Paint = ExtResource("7_mg17k")
+
+[node name="Area2D2" parent="interactible" index="5" unique_id=1482510550 instance=ExtResource("10_kckfu")]
+position = Vector2(245, 619)
+Channel = &"btBlue2"
+Paint = ExtResource("7_mg17k")
+
+[node name="PushableCrate2" parent="interactible" index="6" unique_id=595758372 instance=ExtResource("11_d163f")]
+position = Vector2(308, 378)
+Paint = ExtResource("3_u5dtv")
+
+[node name="Brushes" type="Sprite2D" parent="interactible" index="7" unique_id=1285721063]
+position = Vector2(603.7915, 269.72458)
+rotation = -2.4803789
+scale = Vector2(1.2121768, 1.2127471)
+texture = ExtResource("12_kckfu")
+
+[node name="collectible_brush4" parent="interactible" index="8" unique_id=1379197503 instance=ExtResource("4_66oj7")]
+position = Vector2(536, 595)
+Paint = ExtResource("3_u5dtv")
