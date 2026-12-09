@@ -9,6 +9,12 @@ public partial class LevelManager : Node
 {
 	public static LevelManager Instance { get; private set; }
 
+	/// <summary>
+	/// Action d'input utilisée pour ouvrir/fermer le menu pause (Échap + bouton Start de la manette).
+	/// Si tu la définis toi-même dans Project Settings > Input Map, ta définition est conservée.
+	/// </summary>
+	private const string PauseAction = "pause";
+
 	[Signal]
 	public delegate void LevelLoadedEventHandler(LevelData levelData);
 
@@ -58,6 +64,10 @@ public partial class LevelManager : Node
 
 	public override void _Ready()
 	{
+		EnsurePauseAction();
+		EnsureMenuActions();
+
+		// Écoute l'événement de niveau terminé depuis l'EventBus
 		EventBus.Instance.LevelCompleted += OnLevelCompleted;
 		
 		if (VictoryWindowScene == null)
@@ -92,22 +102,102 @@ public partial class LevelManager : Node
 		root.SetProcessInput(true);
 	}
 
-	public override void _Input(InputEvent @event)
+	/// <summary>
+	/// Crée l'action "pause" (Échap + Start manette) si elle n'existe pas déjà dans l'Input Map.
+	/// </summary>
+	private static void EnsurePauseAction()
 	{
-		if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
+		if (InputMap.HasAction(PauseAction))
 		{
-			if (keyEvent.Keycode == Key.Escape)
+			return;
+		}
+
+		InputMap.AddAction(PauseAction);
+		InputMap.ActionAddEvent(PauseAction, new InputEventKey { Keycode = Key.Escape });
+		InputMap.ActionAddEvent(PauseAction, new InputEventJoypadButton { ButtonIndex = JoyButton.Start });
+	}
+
+	/// <summary>
+	/// S'assure que les actions de navigation des menus (ui_*) ont bien un binding manette :
+	/// croix directionnelle + stick gauche pour naviguer, A pour valider, B pour annuler.
+	/// Les bindings déjà présents dans l'Input Map ne sont jamais modifiés ni supprimés.
+	/// </summary>
+	private static void EnsureMenuActions()
+	{
+		EnsureJoypadButton("ui_accept", JoyButton.A);
+		EnsureJoypadButton("ui_cancel", JoyButton.B);
+
+		EnsureJoypadButton("ui_up", JoyButton.DpadUp);
+		EnsureJoypadButton("ui_down", JoyButton.DpadDown);
+		EnsureJoypadButton("ui_left", JoyButton.DpadLeft);
+		EnsureJoypadButton("ui_right", JoyButton.DpadRight);
+
+		EnsureJoypadAxis("ui_up", JoyAxis.LeftY, -1.0f);
+		EnsureJoypadAxis("ui_down", JoyAxis.LeftY, 1.0f);
+		EnsureJoypadAxis("ui_left", JoyAxis.LeftX, -1.0f);
+		EnsureJoypadAxis("ui_right", JoyAxis.LeftX, 1.0f);
+	}
+
+	private static void EnsureJoypadButton(string action, JoyButton button)
+	{
+		if (!InputMap.HasAction(action))
+		{
+			return;
+		}
+
+		foreach (InputEvent existing in InputMap.ActionGetEvents(action))
+		{
+			if (existing is InputEventJoypadButton joyButton && joyButton.ButtonIndex == button)
 			{
-				if (_pauseMenu == null)
-				{
-					PauseGame();
-				}
-				else
-				{
-					ResumeGame();
-				}
+				return;
 			}
 		}
+
+		InputMap.ActionAddEvent(action, new InputEventJoypadButton { ButtonIndex = button });
+	}
+
+	private static void EnsureJoypadAxis(string action, JoyAxis axis, float direction)
+	{
+		if (!InputMap.HasAction(action))
+		{
+			return;
+		}
+
+		foreach (InputEvent existing in InputMap.ActionGetEvents(action))
+		{
+			if (existing is InputEventJoypadMotion motion
+				&& motion.Axis == axis
+				&& Mathf.Sign(motion.AxisValue) == Mathf.Sign(direction))
+			{
+				return;
+			}
+		}
+
+		InputMap.ActionAddEvent(action, new InputEventJoypadMotion { Axis = axis, AxisValue = direction });
+	}
+
+	public override void _Input(InputEvent @event)
+	{
+		bool pausePressed = @event.IsActionPressed(PauseAction);
+		// B (manette) : referme aussi le menu pause quand il est ouvert
+		bool cancelPressed = _pauseMenu != null && @event.IsActionPressed("ui_cancel");
+
+		if (!pausePressed && !cancelPressed)
+		{
+			return;
+		}
+
+		if (_pauseMenu != null)
+		{
+			ResumeGame();
+		}
+		else if (CurrentLevelInstance != null && _victoryWindow == null)
+		{
+			// Pas de pause depuis le menu principal ni pendant l'écran de victoire
+			PauseGame();
+		}
+
+		GetViewport().SetInputAsHandled();
 	}
 
 	/// <summary>
@@ -117,7 +207,36 @@ public partial class LevelManager : Node
 	public void StartGame()
 	{
 		GD.Print($"[LevelManager] Game Start");
+
+		// Cache le menu principal : sinon il reste sous le niveau avec le focus sur son bouton Start,
+		// et un appui sur A (saut) le déclencherait à nouveau via ui_accept.
+		// On le cache au lieu de libérer la scène, car celle-ci peut contenir d'autres nœuds
+		// utiles pendant le jeu (ex : AudioManager).
+		HideMainMenus(GetTree().CurrentScene);
+
 		LoadLevel(FirstLevel);
+	}
+
+	/// <summary>
+	/// Cache tous les MainMenu trouvés sous ce nœud (un Control caché perd le focus et ne reçoit plus d'input).
+	/// </summary>
+	private static void HideMainMenus(Node node)
+	{
+		if (node == null)
+		{
+			return;
+		}
+
+		if (node is MainMenu menu)
+		{
+			menu.Visible = false;
+			return;
+		}
+
+		foreach (Node child in node.GetChildren())
+		{
+			HideMainMenus(child);
+		}
 	}
 
 	/// <summary>
@@ -379,7 +498,6 @@ public partial class LevelManager : Node
 			_pauseMenu = (Control)PauseMenuScene.Instantiate();
 			_pauseMenu.MouseFilter = Control.MouseFilterEnum.Stop;
 			canvas.AddChild(_pauseMenu);
-			_pauseMenu.GrabFocus();
 
 			if (_pauseMenu is PauseMenu pauseMenu)
 			{

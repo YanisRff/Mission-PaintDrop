@@ -109,6 +109,7 @@ public partial class BaseLevel : Node2D
 		float completionTime = (Time.GetTicksMsec() - _levelStartTime) / 1000.0f;
 		GD.Print($"[BaseLevel] Victoire ! Niveau terminé : {LevelData?.LevelName ?? Name} en {completionTime:F2} secondes");
 		
+		AudioManager.Instance?.PlayVictory();
 		// Le temps est mesuré ci-dessus : l'animation du tableau ne compte pas dedans
 		await PlayCompletionPaintingAsync();
 
