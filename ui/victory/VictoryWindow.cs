@@ -16,6 +16,13 @@ public partial class VictoryWindow : Control
 	[Export]
 	public float CompletionTime { get; set; } = 0.0f;
 
+	/// <summary>
+	/// Délai (en secondes) avant que la manette puisse naviguer dans la fenêtre.
+	/// Évite de valider "Next Level" par erreur avec un appui sur A donné juste avant la victoire.
+	/// </summary>
+	[Export]
+	public float FocusDelay { get; set; } = 0.5f;
+
 	private Label _levelNameLabel;
 	private Label _parTimeLabel;
 	private Label _completionTimeLabel;
@@ -33,6 +40,31 @@ public partial class VictoryWindow : Control
 		
 		// Met à jour l'interface avec les données
 		UpdateUI();
+
+		FocusFirstButtonDelayed();
+	}
+
+	/// <summary>
+	/// Donne le focus au premier bouton disponible après un court délai (navigation manette/clavier).
+	/// </summary>
+	private void FocusFirstButtonDelayed()
+	{
+		Button button = GetNodeOrNull<Button>("NextLevelButton")
+			?? GetNodeOrNull<Button>("RestartButton")
+			?? GetNodeOrNull<Button>("MainMenuButton");
+
+		if (button == null)
+		{
+			return;
+		}
+
+		GetTree().CreateTimer(FocusDelay).Timeout += () =>
+		{
+			if (IsInstanceValid(button) && button.IsInsideTree())
+			{
+				button.GrabFocus();
+			}
+		};
 	}
 
 	/// <summary>
