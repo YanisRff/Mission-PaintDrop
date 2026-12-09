@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Godot;
 
 /// <summary>
@@ -23,7 +24,12 @@ public partial class BaseLevel : Node2D
 	[Export]
 	public SpawnPoint SpawnPoint2 { get; set; }
 
+	// Scène LevelCompleteScreen jouée à la fin du niveau (optionnelle)
+	[Export]
+	public PackedScene CompletionScreenScene { get; set; }
+
 	private float _levelStartTime;
+	private bool _completed;
 
 	public override void _Ready()
 	{
@@ -92,15 +98,53 @@ public partial class BaseLevel : Node2D
 	/// <summary>
 	/// Déclenché lorsque les deux joueurs ont atteint le but.
 	/// </summary>
-	private void OnGoalCompleted()
+	private async void OnGoalCompleted()
 	{
+		if (_completed)
+		{
+			return;
+		}
+		_completed = true;
+
 		float completionTime = (Time.GetTicksMsec() - _levelStartTime) / 1000.0f;
 		GD.Print($"[BaseLevel] Victoire ! Niveau terminé : {LevelData?.LevelName ?? Name} en {completionTime:F2} secondes");
 		
+		// Le temps est mesuré ci-dessus : l'animation du tableau ne compte pas dedans
+		await PlayCompletionPaintingAsync();
+
+		// Le niveau a pu être quitté pendant l'animation
+		if (!IsInstanceValid(this))
+		{
+			return;
+		}
+
 		// Émet l'événement avec les données du niveau et le temps de complétion
 		// Si LevelData est null, crée un LevelData temporaire
 		var levelDataToEmit = LevelData ?? new LevelData { LevelName = Name };
 		EventBus.Instance?.EmitSignal(EventBus.SignalName.LevelCompleted, levelDataToEmit, completionTime);
+	}
+
+	/// <summary>
+	/// Joue le tableau de fin de niveau si la scène et les deux images sont configurées.
+	/// </summary>
+	private async Task PlayCompletionPaintingAsync()
+	{
+		if (CompletionScreenScene == null
+		    || LevelData?.PaintingBefore == null
+		    || LevelData.PaintingAfter == null)
+		{
+			return;
+		}
+
+		var screen = CompletionScreenScene.Instantiate<LevelCompleteScreen>();
+		AddChild(screen);
+
+		await screen.Play(LevelData.PaintingBefore, LevelData.PaintingAfter);
+
+		if (IsInstanceValid(screen))
+		{
+			screen.QueueFree();
+		}
 	}
 
 	/// <summary>

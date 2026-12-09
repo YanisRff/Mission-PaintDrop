@@ -6,8 +6,9 @@ public partial class ColorComponent : Node
 {
     public enum ComponentRole
     {
-        Surface, // surface colorée : occupe le layer de sa couleur, ne détecte rien
-        Body     // corps mobile (joueur) : détecte le monde et certaines couleurs
+        Surface,  // surface colorée : occupe le layer de sa couleur, ne détecte rien
+        Body,     // corps mobile (joueur) : détecte le monde et certaines couleurs
+        Pushable  // objet poussable (caisse) : comme Body, mais détectable via le layer Pushable
     }
 
     public enum BlockRule
@@ -21,7 +22,7 @@ public partial class ColorComponent : Node
 
     [Export] public ComponentRole Role { get; set; } = ComponentRole.Surface;
 
-    // Ne sert que pour le rôle Body
+    // Ne sert que pour les rôles Body et Pushable
     [Export] public BlockRule Rule { get; set; } = BlockRule.BlockedByOtherColors;
 
     // Teinte le parent avec DisplayColor (pratique pour les placeholders)
@@ -42,8 +43,9 @@ public partial class ColorComponent : Node
         }
     }
 
-    // Tous les layers à partir de FirstColorLayer
-    private static uint AllColorLayersMask => uint.MaxValue << (PhysicsLayers.FirstLayerColor - 1);
+    // Tous les layers de couleur (le layer Pushable n'en fait pas partie)
+    private static uint AllColorLayersMask =>
+        (uint.MaxValue << (PhysicsLayers.FirstLayerColor - 1)) & ~PhysicsLayers.PushableMask;
 
     public override void _Ready() => Apply();
 
@@ -72,10 +74,16 @@ public partial class ColorComponent : Node
                 body.CollisionLayer = PhysicsLayers.PlayerMask | _color.LayerMask;
                 body.CollisionMask = PhysicsLayers.WorldMask | ComputeBlockedMask();
                 break;
+
+            case ComponentRole.Pushable:
+                body.CollisionLayer = PhysicsLayers.PushableMask | _color.LayerMask;
+                body.CollisionMask = PhysicsLayers.WorldMask | ComputeBlockedMask();
+                break;
         }
 
         if (TintParent)
             body.Modulate = _color.DisplayColor;
+            
     }
 
     // La règle « quelle couleur bloque quelle couleur » vit uniquement ici

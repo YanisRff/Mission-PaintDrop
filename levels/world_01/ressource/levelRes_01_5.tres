@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c3t8rk4cvsvc2"]
+
+[ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="1_ilf62"]
+[ext_resource type="Resource" uid="uid://cx0yjx7sw6ukm" path="res://levels/world_01/ressource/levelRes_01_6.tres" id="1_s3cd7"]
+[ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="2_qw7md"]
+[ext_resource type="Texture2D" uid="uid://b8c8f7rsunqb8" path="res://assets/art/Paint/deadcells/deadcells5.jpeg" id="3_4s727"]
+[ext_resource type="Texture2D" uid="uid://cq8nop0fh2ppm" path="res://assets/art/Paint/deadcells/deadcells4.jpeg" id="3_nrp6q"]
+
+[resource]
+script = ExtResource("1_ilf62")
+LevelName = "Box and button"
+NextLevel = ExtResource("1_s3cd7")
+StartPaints = [ExtResource("2_qw7md"), ExtResource("2_qw7md")]
+LevelScenePath = "res://levels/world_01/level_01_5.tscn"
+PaintingBefore = ExtResource("3_nrp6q")
+PaintingAfter = ExtResource("3_4s727")
+metadata/_custom_type_script = "uid://b0x4n1403yc0i"

@@ -28,6 +28,8 @@ public partial class VictoryWindow : Control
 		_parTimeLabel = GetNodeOrNull<Label>("ParTimeLabel");
 		_completionTimeLabel = GetNodeOrNull<Label>("CompletionTimeLabel");
 		_resultLabel = GetNodeOrNull<Label>("ResultLabel");
+
+		AudioManager.Instance?.PlayVictory();
 		
 		// Met à jour l'interface avec les données
 		UpdateUI();
@@ -82,8 +84,7 @@ public partial class VictoryWindow : Control
 		if (ratio <= 0.8f) return "PERFECT!";
 		if (ratio <= 1.0f) return "GREAT!";
 		if (ratio <= 1.2f) return "GOOD";
-		if (ratio <= 1.5f) return "OK";
-		return "KEEP TRYING";
+		return "OK";
 	}
 
 	/// <summary>

@@ -9,3 +9,4 @@ script = ExtResource("1_script")
 LevelName = "Sandbox"
 ParTime = 30.0
 StartPaints = [ExtResource("2_6hcmx"), ExtResource("2_2vxmv")]
+LevelScenePath = "res://levels/sandbox.tscn"

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://8s12t3h0bjno" path="res://entities/player/Player.cs" id="1_mab2k"]
 [ext_resource type="Script" uid="uid://b0668yjneaxbu" path="res://core/components/ColorComponent.cs" id="3_eaotn"]
 [ext_resource type="Shader" uid="uid://cyhcygax3gy6t" path="res://assets/art/Players/paint_trail.gdshader" id="3_g3lhm"]
+[ext_resource type="Script" uid="uid://drhhvbo12ming" path="res://core/components/PusherComponent.cs" id="5_g3lhm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ogdy"]
 shader = ExtResource("1_l3c03")
@@ -33,12 +34,13 @@ shader_parameter/streak_count = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tpdf6"]
 
-[node name="Player" type="CharacterBody2D" unique_id=1886899338]
+[node name="Player" type="CharacterBody2D" unique_id=1886899338 groups=["Interactor", "Player"]]
 material = SubResource("ShaderMaterial_3ogdy")
 script = ExtResource("1_mab2k")
 TrailLifetime = 1.0
 TrailWidth = 0.7999999999999999
 TrailMaterial = SubResource("ShaderMaterial_l3c03")
+JumpVelocity = -500.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1654897554]
 shape = SubResource("CircleShape2D_tpdf6")
@@ -47,3 +49,7 @@ shape = SubResource("CircleShape2D_tpdf6")
 script = ExtResource("3_eaotn")
 Role = 1
 metadata/_custom_type_script = "uid://b0668yjneaxbu"
+
+[node name="PusherComponent" type="Node" parent="." unique_id=1926330112]
+script = ExtResource("5_g3lhm")
+metadata/_custom_type_script = "uid://drhhvbo12ming"

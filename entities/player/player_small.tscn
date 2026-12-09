@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://73q1ihrbucev"]
+
+[ext_resource type="PackedScene" uid="uid://cfhytrgfofrch" path="res://entities/player/Player.tscn" id="1_qa440"]
+[ext_resource type="AudioStream" uid="uid://b8brry07q1a3u" path="res://assets/audio/sfx/jump.wav" id="2_oaeii"]
+
+[node name="Player" unique_id=1886899338 instance=ExtResource("1_qa440")]
+Radius = 12.0
+Speed = 165.0
+Acceleration = 1200.0
+JumpVelocity = -375.0
+Gravity = 900.0
+jumpSound = ExtResource("2_oaeii")
