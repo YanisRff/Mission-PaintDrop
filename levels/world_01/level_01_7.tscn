@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c1pctpwj4qnsx" path="res://mechanics/colored_surface/trigger/ButtonTrigger.tscn" id="9_x6s4a"]
 [ext_resource type="PackedScene" uid="uid://clj06oh3kpmnj" path="res://mechanics/pushable_crate/pushable_crate.tscn" id="10_cr1n6"]
 [ext_resource type="PackedScene" uid="uid://b54p32fx33pil" path="res://mechanics/change_color/brush.tscn" id="11_stmgt"]
+[ext_resource type="Texture2D" uid="uid://33oiju4cju0k" path="res://assets/art/props/ruler.png" id="12_0d28g"]
 
 [node name="BaseLevel" unique_id=1786062506 instance=ExtResource("1_163tq")]
 LevelData = ExtResource("2_283qs")
@@ -116,39 +117,44 @@ TriggeredPaint = ExtResource("6_stmgt")
 Paint = ExtResource("7_0d28g")
 Size = Vector2(20, 190)
 
-[node name="interactable" type="Node2D" parent="." index="8" unique_id=612664578]
+[node name="interactible" type="Node2D" parent="." index="8" unique_id=612664578]
 
-[node name="Area2D" parent="interactable" index="0" unique_id=1482510550 instance=ExtResource("9_x6s4a")]
+[node name="Area2D" parent="interactible" index="0" unique_id=1482510550 instance=ExtResource("9_x6s4a")]
 position = Vector2(168, 120)
 Channel = &"btBlue1"
 Paint = ExtResource("6_stmgt")
 
-[node name="PushableCrate" parent="interactable" index="1" unique_id=2086746104 instance=ExtResource("10_cr1n6")]
+[node name="PushableCrate" parent="interactible" index="1" unique_id=2086746104 instance=ExtResource("10_cr1n6")]
 position = Vector2(256, 88)
 Paint = ExtResource("8_3rutv")
 Size = Vector2(40, 40)
 
-[node name="Area2D2" parent="interactable" index="2" unique_id=1806680506 instance=ExtResource("9_x6s4a")]
+[node name="Area2D2" parent="interactible" index="2" unique_id=1806680506 instance=ExtResource("9_x6s4a")]
 position = Vector2(736, 328)
 Channel = &"btRed1"
 Paint = ExtResource("8_3rutv")
 
-[node name="collectible_brush" parent="interactable" index="3" unique_id=1920051231 instance=ExtResource("11_stmgt")]
+[node name="collectible_brush" parent="interactible" index="3" unique_id=1920051231 instance=ExtResource("11_stmgt")]
 position = Vector2(656, 288)
 Paint = ExtResource("7_0d28g")
 isReusable = false
 
-[node name="PushableCrate3" parent="interactable" index="4" unique_id=1456470801 instance=ExtResource("10_cr1n6")]
+[node name="PushableCrate3" parent="interactible" index="4" unique_id=1456470801 instance=ExtResource("10_cr1n6")]
 position = Vector2(432, 88)
 Paint = ExtResource("6_stmgt")
 Size = Vector2(40, 40)
 
-[node name="Area2D3" parent="interactable" index="5" unique_id=501698944 instance=ExtResource("9_x6s4a")]
+[node name="Area2D3" parent="interactible" index="5" unique_id=501698944 instance=ExtResource("9_x6s4a")]
 position = Vector2(72, 328)
 Channel = &"btRed2"
 Paint = ExtResource("8_3rutv")
 
-[node name="Area2D4" parent="interactable" index="6" unique_id=1046021171 instance=ExtResource("9_x6s4a")]
+[node name="Area2D4" parent="interactible" index="6" unique_id=1046021171 instance=ExtResource("9_x6s4a")]
 position = Vector2(1032, 512)
 Channel = &"btYel1"
 Paint = ExtResource("7_0d28g")
+
+[node name="Ruler" type="Sprite2D" parent="." index="9" unique_id=1336929444]
+position = Vector2(845, 546.99994)
+scale = Vector2(1, 1.0171232)
+texture = ExtResource("12_0d28g")

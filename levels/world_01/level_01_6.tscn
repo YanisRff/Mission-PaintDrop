@@ -11,19 +11,11 @@
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="7_mg17k"]
 [ext_resource type="PackedScene" uid="uid://c1pctpwj4qnsx" path="res://mechanics/colored_surface/trigger/ButtonTrigger.tscn" id="10_kckfu"]
 [ext_resource type="PackedScene" uid="uid://clj06oh3kpmnj" path="res://mechanics/pushable_crate/pushable_crate.tscn" id="11_d163f"]
+[ext_resource type="Texture2D" uid="uid://bqtph8wmc4gg1" path="res://assets/art/props/brushes.png" id="12_kckfu"]
 
 [node name="BaseLevel" unique_id=1786062506 instance=ExtResource("1_lxchj")]
 LevelData = ExtResource("2_6lm72")
 PlayerScene = ExtResource("3_6lm72")
-
-[node name="Sprite2D" parent="." index="0" unique_id=1231390009]
-metadata/_edit_lock_ = true
-
-[node name="ColorRect" parent="." index="1" unique_id=1491060486]
-metadata/_edit_lock_ = true
-
-[node name="Camera2D" parent="." index="2" unique_id=491563468]
-metadata/_edit_lock_ = true
 
 [node name="SpawnPoint1" parent="." index="3" unique_id=555833650]
 position = Vector2(675, 571)
@@ -37,9 +29,9 @@ position = Vector2(443, 444)
 [node name="layout" type="Node2D" parent="." index="7" unique_id=124071263]
 
 [node name="BaseBlock2" parent="layout" index="0" unique_id=1475431345 instance=ExtResource("2_7iuuu")]
-position = Vector2(601, 258)
+position = Vector2(603.00934, 265.13516)
 rotation = 0.13435988
-Size = Vector2(20, 490)
+Size = Vector2(10, 390)
 
 [node name="BaseBlock3" parent="layout" index="1" unique_id=918190490 instance=ExtResource("2_7iuuu")]
 position = Vector2(660, 478)
@@ -81,12 +73,24 @@ Size = Vector2(20, 100)
 
 [node name="BaseBlock9" parent="layout" index="8" unique_id=458328232 instance=ExtResource("2_7iuuu")]
 position = Vector2(570, 550)
+rotation = -0.87266463
 Paint = ExtResource("3_u5dtv")
 Size = Vector2(20, 130)
 
 [node name="BaseBlock10" parent="layout" index="9" unique_id=1246303163 instance=ExtResource("2_7iuuu")]
 position = Vector2(315, 418)
 Size = Vector2(100, 20)
+
+[node name="BaseBlock11" parent="layout" index="10" unique_id=1389650460 instance=ExtResource("2_7iuuu")]
+position = Vector2(1016, 608)
+Size = Vector2(10, 20)
+
+[node name="BaseBlock12" parent="layout" index="11" unique_id=695115315 instance=ExtResource("2_7iuuu")]
+position = Vector2(452, 610)
+
+[node name="BaseBlock13" parent="layout" index="12" unique_id=955292240 instance=ExtResource("2_7iuuu")]
+position = Vector2(1101, 466)
+Size = Vector2(10, 20)
 
 [node name="interactible" type="Node2D" parent="." index="8" unique_id=1131694804]
 
@@ -118,4 +122,14 @@ Paint = ExtResource("7_mg17k")
 
 [node name="PushableCrate2" parent="interactible" index="6" unique_id=595758372 instance=ExtResource("11_d163f")]
 position = Vector2(308, 378)
+Paint = ExtResource("3_u5dtv")
+
+[node name="Brushes" type="Sprite2D" parent="interactible" index="7" unique_id=1285721063]
+position = Vector2(603.7915, 269.72458)
+rotation = -2.4803789
+scale = Vector2(1.2121768, 1.2127471)
+texture = ExtResource("12_kckfu")
+
+[node name="collectible_brush4" parent="interactible" index="8" unique_id=1379197503 instance=ExtResource("4_66oj7")]
+position = Vector2(536, 595)
 Paint = ExtResource("3_u5dtv")
