@@ -9,6 +9,12 @@ public partial class LevelManager : Node
 {
 	public static LevelManager Instance { get; private set; }
 
+	/// <summary>
+	/// Action d'input utilisée pour ouvrir/fermer le menu pause (Échap + bouton Start de la manette).
+	/// Si tu la définis toi-même dans Project Settings > Input Map, ta définition est conservée.
+	/// </summary>
+	private const string PauseAction = "pause";
+
 	[Signal]
 	public delegate void LevelLoadedEventHandler(LevelData levelData);
 
@@ -58,6 +64,8 @@ public partial class LevelManager : Node
 
 	public override void _Ready()
 	{
+		EnsurePauseAction();
+
 		// Écoute l'événement de niveau terminé depuis l'EventBus
 		EventBus.Instance.LevelCompleted += OnLevelCompleted;
 		
@@ -96,23 +104,43 @@ public partial class LevelManager : Node
 		root.SetProcessInput(true);  // S'assurer que la racine traite les inputs
 	}
 
+	/// <summary>
+	/// Crée l'action "pause" (Échap + Start manette) si elle n'existe pas déjà dans l'Input Map.
+	/// </summary>
+	private static void EnsurePauseAction()
+	{
+		if (InputMap.HasAction(PauseAction))
+		{
+			return;
+		}
+
+		InputMap.AddAction(PauseAction);
+		InputMap.ActionAddEvent(PauseAction, new InputEventKey { Keycode = Key.Escape });
+		InputMap.ActionAddEvent(PauseAction, new InputEventJoypadButton { ButtonIndex = JoyButton.Start });
+	}
+
 	public override void _Input(InputEvent @event)
 	{
-		// Vérifie si la touche Échap est pressée
-		if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
+		bool pausePressed = @event.IsActionPressed(PauseAction);
+		// B (manette) : referme aussi le menu pause quand il est ouvert
+		bool cancelPressed = _pauseMenu != null && @event.IsActionPressed("ui_cancel");
+
+		if (!pausePressed && !cancelPressed)
 		{
-			if (keyEvent.Keycode == Key.Escape)
-			{
-				if (_pauseMenu == null)
-				{
-					PauseGame();  // Pause si pas déjà en pause
-				}
-				else
-				{
-					ResumeGame(); // Reprend si déjà en pause
-				}
-			}
+			return;
 		}
+
+		if (_pauseMenu != null)
+		{
+			ResumeGame();
+		}
+		else if (CurrentLevelInstance != null && _victoryWindow == null)
+		{
+			// Pas de pause depuis le menu principal ni pendant l'écran de victoire
+			PauseGame();
+		}
+
+		GetViewport().SetInputAsHandled();
 	}
 
 	/// <summary>
@@ -403,7 +431,6 @@ public partial class LevelManager : Node
 			_pauseMenu = (Control)PauseMenuScene.Instantiate();
 			_pauseMenu.MouseFilter = Control.MouseFilterEnum.Stop;
 			canvas.AddChild(_pauseMenu);
-			_pauseMenu.GrabFocus();
 
 			if (_pauseMenu is PauseMenu pauseMenu)
 			{

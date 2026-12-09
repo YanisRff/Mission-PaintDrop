@@ -48,6 +48,9 @@ public partial class PauseMenu : Control
         {
             _mainMenuButton.Pressed += () => EmitSignal(SignalName.MainMenuRequested);
         }
+
+        // Manette / clavier : le focus démarre sur "Reprendre"
+        _resumeButton?.CallDeferred(Control.MethodName.GrabFocus);
     }
 
     /// <summary>

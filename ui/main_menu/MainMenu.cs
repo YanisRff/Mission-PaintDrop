@@ -39,6 +39,9 @@ public partial class MainMenu : Control
         {
             _quitButton.Pressed += OnQuitButtonPressed;
         }
+
+        // Manette / clavier : sans focus, la navigation (stick, croix, A) ne fait rien.
+        _startButton?.CallDeferred(Control.MethodName.GrabFocus);
     }
 
     private void StyleTitle()
