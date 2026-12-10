@@ -4,24 +4,20 @@ using System.Collections.Generic;
 
 public partial class AudioManager : Node
 {
-    // Singleton pour un accès global facile
     public static AudioManager Instance { get; private set; }
 
-    // --- Sons exportés (à assigner dans l'éditeur) ---
     [Export] public AudioStream JumpSound { get; set; }
     [Export] public AudioStream ClickSound { get; set; }
     [Export] public AudioStream VictorySound { get; set; }
     [Export] public AudioStream ChangeColorSound { get; set; }
     [Export] public AudioStream DeathSound { get; set; }
-    // Ajoutez d'autres sons ici...
 
-    // Pool d'AudioStreamPlayer pour éviter les conflits
     private List<AudioStreamPlayer> _players = new();
 
     public override void _Ready()
     {
         Instance = this;
-        SetupPlayerPool(5); // 5 joueurs audio en parallèle max
+        SetupPlayerPool(5);
     }
 
     private void SetupPlayerPool(int count)
@@ -37,7 +33,6 @@ public partial class AudioManager : Node
 
     private void ReturnPlayerToPool(AudioStreamPlayer player)
     {
-        // Optionnel : réinitialiser le player si besoin
     }
 
     public void PlaySound(AudioStream stream, float volume = 1.0f, float pitch = 1.0f)
@@ -54,7 +49,6 @@ public partial class AudioManager : Node
             }
         }
 
-        // Si tous les players sont occupés, créer un nouveau
         var newPlayer = new AudioStreamPlayer();
         newPlayer.Stream = stream;
         newPlayer.VolumeDb = Mathf.LinearToDb(volume);
@@ -65,7 +59,6 @@ public partial class AudioManager : Node
         _players.Add(newPlayer);
     }
 
-    // --- Méthodes pratiques pour chaque son ---
     public void PlayJump() => PlaySound(JumpSound);
     public void PlayClick() => PlaySound(ClickSound);
 	public void PlayVictory() => PlaySound(VictorySound);
