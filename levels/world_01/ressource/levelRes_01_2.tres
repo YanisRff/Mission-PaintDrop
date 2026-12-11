@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bimgqtwmsgw2x"]
 
 [ext_resource type="Resource" uid="uid://cjuube0sw5dww" path="res://core/colors/Blue.tres" id="1_78dy4"]
-[ext_resource type="Resource" uid="uid://c3t8rk4cvsvc2" path="res://levels/world_01/ressource/levelRes_01_5.tres" id="1_h20yn"]
+[ext_resource type="Resource" uid="uid://b0wcaoyg25gvh" path="res://levels/world_01/ressource/levelRes_01_3.tres" id="1_h20yn"]
 [ext_resource type="Script" uid="uid://b0x4n1403yc0i" path="res://levels/LevelData.cs" id="1_kkcxv"]
 [ext_resource type="Resource" uid="uid://ctcujjfd0pifi" path="res://core/colors/Red.tres" id="2_x4lei"]
 [ext_resource type="Texture2D" uid="uid://g4papcbkal1h" path="res://assets/art/Paint/deadcells/deadcells1.jpeg" id="3_h20yn"]
